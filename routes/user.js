@@ -23,6 +23,7 @@ router.post("/signin",Loginrate,async(req,res)=>{
     }
     
     const salty= demo.salt;
+    logger.info("Password hashing process is in working...")
     const hashedLoginPass=createHmac("sha256", salty).update(password).digest("hex")
             if(demo.password !== hashedLoginPass) {
                 logger.error("wrong password")
