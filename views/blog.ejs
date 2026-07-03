@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include("../partials/link.ejs") %>
+    <title><%= blog.title %></title>
+</head>
+<body>
+
+    <%- include("../partials/nav.ejs") %>
+
+    <div class="container mt-5">
+
+        <!-- Blog Title -->
+        <h1 class="display-4 fw-bold mb-4">
+            <%= blog.title %>
+        </h1>
+
+        <!-- Cover Image -->
+        <div class="mb-4 width=700px">
+            <img
+                src="<%= blog.coverImageUrl %>"
+                alt="<%= blog.title %>"
+                width="500px"
+                class="img-fluid rounded shadow-sm w-100"
+                style="max-height: 500px; object-fit: cover;"
+            >
+        </div>
+
+
+<!-- Blog Content -->
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+
+                <p
+                    class="fs-5"
+                    style="
+                        line-height: 1.9;
+                        text-align: justify;
+                        white-space: pre-wrap;
+                    "
+                >
+                    <%= blog.body %>
+                </p>
+
+            </div>
+        </div>
+
+<% if (blog.createdBy) { %>
+    <p class="text-muted mb-4">
+        <img src="/images/moon4.jpg" width="50" height="50" style="margin-top:10px"/> <strong><%= blog.createdBy.name %></strong>
+    </p>
+        <% } %>
+
+
+    
+        <!-- Back Button -->
+        <div class="mt-4">
+            <a href="/" class="btn btn-outline-primary">
+                ← Back to Blogs
+            </a>
+        </div>
+<!-- Comments Section -->
+<div class="mt-5">
+
+    <h3 class="mb-4">Comments</h3>
+
+    <!-- Comment Form -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+<% if (locals.user) { %>
+ <form action="/blog/comment/<%= blog._id%>" method="POST">
+
+                <div class="mb-3">
+                    <label for="comment" class="form-label">
+                        Write a Comment
+                    </label>
+
+                    <textarea
+                        class="form-control"
+                        id="comment"
+                        name="comment"
+                        rows="4"
+                        placeholder="Share your thoughts..."
+                        required
+                    ></textarea>
+                </div>
+
+                <button  action="/blog/comments/<%= blog._id%>" method="POST" type="submit" class="btn btn-primary" >
+                    Post Comment
+                </button>
+
+            </form>
+<% } %>
+          <% if (locals.Comment) { %>
+
+    <div class="mt-5">
+        <h4 class="mb-4">Comments</h4>
+
+        <% Comment.forEach(comment => { %>
+
+            <div class="card mb-3 shadow-sm">
+                <div class="card-body">
+
+                    <div class="d-flex align-items-center mb-3">
+
+                        <img
+                            src="<%= comment.createdBy.profileImageUrl %>"
+                            alt="Profile"
+                            width="45"
+                            height="45"
+                            class="rounded-circle me-3"
+                        >
+
+                        <div>
+                            <h6 class="mb-0">
+                                <%= comment.createdBy.name %>
+                            </h6>
+                        </div>
+
+                    </div>
+
+                    <p class="mb-0">
+                        <%= comment.content %>
+                    </p>
+
+                </div>
+            </div>
+
+        <% }) %>
+
+    </div>
+
+<% } else { %>
+
+    <div class="mt-5">
+        <p class="text-muted">
+            No comments yet. Be the first to comment!
+        </p>
+    </div>
+
+<% } %>
+
+        </div>
+    </div>
+
+    
+    
+
+</div>
+    </div>
+
+    <%- include("../partials/script.ejs") %>
+
+</body>
+</html>

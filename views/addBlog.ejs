@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include("../partials/link.ejs") %>
+    <title>Create Blog</title>
+</head>
+<body>
+    <%- include("../partials/nav.ejs") %>
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+
+                <h2 class="mb-4">Create New Blog</h2>
+<form action="/blog/addBlog" method="POST" enctype="multipart/form-data">
+
+                    <div class="mb-3">
+                        <label for="coverImageUrl" class="form-label">
+                            Cover Image
+                        </label>
+                        <input
+                            type="file"
+                            class="form-control"
+                            id="coverImage"
+                            name="coverImageUrl"
+                            required
+                        />
+                        <div class="form-text">
+                            Upload a cover image for your blog.
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="title" class="form-label">
+                            Blog Title
+                        </label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="title"
+                            name="title"
+                            placeholder="Enter blog title"
+                            required
+                        />
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="body" class="form-label">
+                            Blog Content
+                        </label>
+                        <textarea
+                            class="form-control"
+                            id="body"
+                            name="body"
+                            rows="10"
+                            placeholder="Write your blog content here..."
+                            required
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        Publish Blog
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <%- include("../partials/script.ejs") %>
+</body>
+</html>
